@@ -1,6 +1,6 @@
 ---
 description: UK Innovator Founder visa guide: requirements, endorsing bodies, business plan and evidence, fees, checkpoints and settlement (ILR) after 3 years.
-updated: 2026-11-26
+updated: 2026-12-02
 ---
 
 # A Guide to the Innovator Founder Visa
@@ -117,12 +117,12 @@ Re-targeting the same service at a new demographic fails, because any provider c
 - **Easy to copy:** without IP, development complexity, deep market knowledge and a defined proprietary method still count. The yardstick is an ordinary competitor in your sector, not a well-funded one.
 - **Route to market:** a sales channel or distribution alone does not qualify; it can only be the scaling mechanism.
 - **Feature grid:** a competitor grid where rivals hold most features answers the innovation question against you. Show indirect and free alternatives and your own weaknesses instead of 2 or 3 hand-picked rivals.
-- **Not really UK:** the innovation, its control and the head of operations must be in the UK, and the demand must be UK demand; an operating arm of an overseas business fails. Export share does not matter.
+- **Not really UK:** the innovation, its control and the head of operations must be in the UK, and the demand must be UK demand; an operating arm of an overseas business fails. Export share does not matter. Testing the idea through a business abroad first is fine, but once here all revenue must run through the UK company, never UK customers paying the overseas one, and you must show why results abroad carry to the UK market.
 - **Other shapes:** generic retail and restaurants, another health app or beauty product, basic aggregators, price-based competition and bought franchises. Innovator International stated in 2021 that it also excludes adult, crypto, and political or religious projects; no published list exists.
 
 ### Scalability in Practice
 
-Plan growth in phases (one city then more on the same playbook, one sector then adjacent ones, direct sales then a channel), with each phase's assumptions visible. Innovator International says contractors, freelancers or a franchise model can carry the growth instead of employees. It also says a physical business may need more sites, though a large single site can count; its older line is that a one-city business fails, and the Home Office tests national and international growth, so a single-site plan rests on its discretion.
+Plan growth in phases (one city then more on the same playbook, one sector then adjacent ones, direct sales then a channel), with each phase's assumptions visible. Innovator International says contractors, freelancers or a franchise model can carry the growth instead of employees. It also says a physical business may need more sites, though a large single site can count; its older line is that a one-city business fails, and the Home Office tests national and international growth, so a single-site plan rests on its discretion. Its assessors add that international growth is not required: a path from a lone founder to national scale can be enough, since UK-only revenue can reach the £1 million settlement target.
 
 ### Other Routes
 
@@ -132,7 +132,7 @@ To join an existing business, Skilled Worker is the usual route. Scale-up needs 
 
 | Body (as of Oct 2026) | Assessment | Turnaround |
 |---|---|---|
-| Innovator International | Plan answered against its published assessment questions, then an interview; 1 free second assessment after a refusal | Usually up to 40 days, 60 at most (reports about 21 days on average, 18 for refusals and 36 for endorsements, as of Oct 2026) |
+| Innovator International | Plan answered against its published assessment questions, then an interview; 1 free second assessment after a refusal | Usually up to 40 days, 60 at most (reports about 22 days on average as of Dec 2026, refusals faster than endorsements, and advises allowing 8 weeks) |
 | Envestors | Its own online plan form, then a presentation and Q&A call | Reports 4 to 6 weeks |
 | UK Endorsing Services | Plan review, then an interview | 21 working days |
 | Global Entrepreneurs Programme | By invitation, for applicants outside the UK whose company has revenue of £250,000 or more, or £500,000 or more raised | Not published |
@@ -158,18 +158,18 @@ Bodies cannot give individual pre-application advice (barred since 2023), so use
 
 ### Founder Skills
 
-You need sector or technical skill, ideally both, plus the business skill to sell and run the company. Gaps are fine if you name them and budget to fill them.
+You need sector or technical skill, ideally both, plus the business skill to sell and run the company. Gaps are fine if you name them and budget to fill them. Earlier business experience is not required: first-time founders, graduates included, are endorsed. If you built the product yourself, the roadmap you followed and any courses you took show it, and the demo does the rest.
 
 > [!warning] Own the Technology
 > You may subcontract the coding, but you must design the innovation yourself and have someone technical own the build. Home Office guidance gives a sole founder of an AI platform with no technical skill as unlikely to meet the innovation test. A no-code or AI-generated build is fine for testing the idea but reads as easily copied when a non-technical founder submits it.
 
 ### The Business Plan
 
-There is no official template, and Innovator International supplies none for the plan or the forecasts, saying the Home Office distrusts templated files. 30 to 60 pages is normal, shorter can work, and past 60 it gets hard to assess. Write it yourself: the interview tests your own understanding. AI is fine for structure, English, desk research, financial logic checks and a harsh critique of your own plan. It must not generate the core idea, chase trends or supply pasted answers. Show the product with screenshots or a demo.
+There is no official template, and Innovator International supplies none for the plan or the forecasts, saying the Home Office distrusts templated files. 30 to 60 pages is normal and past 60 it gets hard to assess, but there is no minimum: an Innovator International assessor has recommended endorsement for plans of 10 pages or fewer, and long plans mostly repeat themselves. Evidence goes in a separate file, which can be large. Write it yourself: the interview tests your own understanding, and plans written by paid writers tend to look alike, miss what only sector knowledge catches and read as unrealistic. AI is fine for structure, English, desk research, financial logic checks and a harsh critique of your own plan. It must not generate the core idea, chase trends or supply pasted answers. Show the product with screenshots or a demo.
 
 Most of your income has to come from the innovation you are endorsed for, at endorsement and again at settlement. Consultancy and other services are the usual way founders fail this; if services will fund the build, show their share of income falling over time.
 
-Test fit by working backward from the settlement jobs target (to employ 5 people, what revenue is needed?). The plan need not reach the targets by year 3, only show a credible path.
+Do not build the plan around the settlement targets: plan what the business needs, tying hires to development or revenue milestones as it really requires, then use the targets only to check fit. The plan need not reach them by year 3, only show a credible path, and a loss or small profit through the first visa can be endorsed if trading has begun within it. Projections beyond the money and people you have are refused. No minimum revenue or customer count exists; figures quoted at webinars belong to their examples.
 
 Write forecasts you can beat: model 3 scenarios, and divide annual sales by 365 to check the daily figure is believable. Forecasts become the benchmark at every checkpoint and at settlement. Write any allowance into this first plan, because it cannot be added later: pre-revenue or loss-making years, a long development phase, or targets that will take 5 to 6 years rather than 3. Pre-revenue, you are judged on the metrics you nominate, so choose them deliberately.
 
@@ -179,7 +179,7 @@ Write forecasts you can beat: model 3 scenarios, and divide annual sales by 365 
 2. Test a priced solution with them. A survey run after building reads as leading.
 3. Collect letters of intent from the people who hold the budget, sent from company email addresses. Each letter should say why they want it and what they would pay.
 
-Desk research alone is weak, though small qualitative samples are accepted. Aim for 5 to 10 letters; a few signed letters from real buyers beat a survey of hundreds. One can be enough if a large customer commits money up front, while a low-priced product needs many more. Letters from people with no LinkedIn history before the application read as fabricated. Name contacts in the appendix and get their permission to be called, since assessors may phone them.
+Committed contracts are the strongest evidence, then paying customers. Desk research alone is weak, though small qualitative samples are accepted. A survey counts when you show who you asked and why, what you asked and why, and what the answers mean; identical-looking charts read as mass-produced. Emails and meeting notes showing a prospect's real interest also count, and a non-binding letter need not carry a price. Aim for 5 to 10 letters; a few signed letters from real buyers beat a survey of hundreds. One can be enough if a large customer commits money up front, while a low-priced product needs many more. Letters from people with no LinkedIn history before the application read as fabricated. Name contacts in the appendix and get their permission to be called, since assessors look up the companies and may phone them.
 
 Innovator International calls more than 50 people on a waiting list saying they want to buy a good first step, not a threshold. It says strong evidence for the core product is usually enough, with later products shown as pipeline, and that UK sales are not required: overseas sales are a sound base, as long as you also show UK need.
 
@@ -187,7 +187,7 @@ Innovator International calls more than 50 people on a waiting list saying they 
 
 You need enough to cover the deepest dip in your cash-flow forecast, plus contingency, and about 12 months of runway to forecast profit, with the time to self-sustainability stated. Observed asks range from about £30,000 to £2 million, and a smaller ask carries no penalty if the plan reaches sustainability. A small sum is credible only if key resources (someone to build, someone to sell, a network or a built MVP) are already in hand, and it must cover finding customers, not only finishing the product; a funded year 1 with an unfunded year 2 is a named refusal.
 
-The money must be cash you already hold, shown on about 6 months of bank statements (a bank letter cannot show how long it has been there); it can sit in a personal account. Property, future salary, a grant not yet awarded and a raise planned after arrival do not count. No outside investor is needed: your own or a family member's money is fine if documented. Shares count if they convert easily to cash, and money held abroad must be transferable to a UK account. Build the main forecast on money you hold and show any raise as a second scenario. The plan must also say how you will live while drawing little or no salary. Innovator International says it sets no figure for this and checks it only generally, though a plan spending all your savings on setup draws the question; it accepts a part-time job, a partner's income or regular income from another business as the answer. The Home Office may look closer.
+The money must be cash you already hold, shown on about 6 months of bank statements (a bank letter cannot show how long it has been there); it can sit in a personal account. Property, future salary, a grant not yet awarded and a raise planned after arrival do not count. No outside investor is needed: your own or a family member's money is fine if documented. Shares count if they convert easily to cash, and money held abroad must be transferable to a UK account. Build the main forecast on money you hold and show any raise as a second scenario. You also need a way to live while drawing little or no salary. Innovator International says a side job need not appear in the plan, which it reads for the business only, but asks how you will live when the plan's money looks thin; it sets no figure and checks only generally, though a plan spending all your savings on setup draws the question; it accepts a part-time job, a partner's income or regular income from another business as the answer. The Home Office may look closer.
 
 Money from someone else needs their bank evidence and a signed letter of terms (an investor also supplies a passport). Disclose the source of funds in 3 parts:
 
@@ -216,7 +216,7 @@ Innovator International asks only for a profit and loss statement and cashflow, 
 
 Upload one PDF holding the plan, financials and CV: Innovator International's upload page has slots for plan, financials, funds and extras but none for a CV. Assessors read the CV first, and an inflated past role contaminates the file. Also send your passport, evidence of funds, proof of address (it need not be a UK address) and optional appendices and a 2-minute video, and nothing else unless asked. You pay personally, never a third party.
 
-The file must be complete before assessment starts: material sent after the assessor forms a view may not count.
+Send everything at the start: material sent after the assessor forms a view may not count. Innovator International does accept extra evidence after you submit (by email, quoting your application number), but each one adds to the assessor's work and the wait.
 
 ### Waiting and Chasing
 
@@ -239,7 +239,7 @@ The usual grounds, in order: not innovative enough, no customer validation, weak
 
 ## Applying for the Visa
 
-Request the endorsement letter only when the visa application is ready: it is valid for 3 months. Upload the plan and evidence again with the application, because the caseworker reads the file afresh. Your body shares its files with the Home Office, assessor notes and the interview included, so the plan and what you said must agree.
+Request the endorsement letter only when the visa application is ready: it is valid for 3 months, and a long gap can also prompt the Home Office to ask for an update on the business. Upload the plan and evidence again with the application, because the caseworker reads the file afresh. Your body shares its files with the Home Office, assessor notes and the interview included, so the plan and what you said must agree.
 
 ### Home Office Questions
 
