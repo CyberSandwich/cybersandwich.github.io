@@ -1,6 +1,6 @@
 ---
 description: UK Innovator Founder visa guide: requirements, endorsing bodies, business plan and evidence, fees, checkpoints and settlement (ILR) after 3 years.
-updated: 2026-12-02
+updated: 2026-12-09
 ---
 
 # A Guide to the Innovator Founder Visa
@@ -114,7 +114,7 @@ Re-targeting the same service at a new demographic fails, because any provider c
 ### Common Refusals
 
 - **Switching cost:** the most common innovation refusal is a modest edge over an incumbent customers are locked into. Quantify the buyer's cost of switching, including their new costs (integration, process change, learning), not just your feature gap.
-- **Easy to copy:** without IP, development complexity, deep market knowledge and a defined proprietary method still count. The yardstick is an ordinary competitor in your sector, not a well-funded one.
+- **Easy to copy:** without IP, development complexity, deep market knowledge and a defined proprietary method still count. The yardstick is an ordinary competitor in your sector, not a well-funded one. If AI could build your product, show why someone else could not do the same: usually your domain expertise and credibility to deliver.
 - **Route to market:** a sales channel or distribution alone does not qualify; it can only be the scaling mechanism.
 - **Feature grid:** a competitor grid where rivals hold most features answers the innovation question against you. Show indirect and free alternatives and your own weaknesses instead of 2 or 3 hand-picked rivals.
 - **Not really UK:** the innovation, its control and the head of operations must be in the UK, and the demand must be UK demand; an operating arm of an overseas business fails. Export share does not matter. Testing the idea through a business abroad first is fine, but once here all revenue must run through the UK company, never UK customers paying the overseas one, and you must show why results abroad carry to the UK market.
@@ -132,7 +132,7 @@ To join an existing business, Skilled Worker is the usual route. Scale-up needs 
 
 | Body (as of Oct 2026) | Assessment | Turnaround |
 |---|---|---|
-| Innovator International | Plan answered against its published assessment questions, then an interview; 1 free second assessment after a refusal | Usually up to 40 days, 60 at most (reports about 22 days on average as of Dec 2026, refusals faster than endorsements, and advises allowing 8 weeks) |
+| Innovator International | Plan answered against its published assessment questions, then an interview; 1 free second assessment after a refusal | Usually up to 40 days, 60 at most (reports 21 days on average in Nov 2026, ranging from 3 to 60, refusals faster than endorsements, and advises allowing 8 weeks) |
 | Envestors | Its own online plan form, then a presentation and Q&A call | Reports 4 to 6 weeks |
 | UK Endorsing Services | Plan review, then an interview | 21 working days |
 | Global Entrepreneurs Programme | By invitation, for applicants outside the UK whose company has revenue of £250,000 or more, or £500,000 or more raised | Not published |
@@ -179,7 +179,7 @@ Write forecasts you can beat: model 3 scenarios, and divide annual sales by 365 
 2. Test a priced solution with them. A survey run after building reads as leading.
 3. Collect letters of intent from the people who hold the budget, sent from company email addresses. Each letter should say why they want it and what they would pay.
 
-Committed contracts are the strongest evidence, then paying customers. Desk research alone is weak, though small qualitative samples are accepted. A survey counts when you show who you asked and why, what you asked and why, and what the answers mean; identical-looking charts read as mass-produced. Emails and meeting notes showing a prospect's real interest also count, and a non-binding letter need not carry a price. Aim for 5 to 10 letters; a few signed letters from real buyers beat a survey of hundreds. One can be enough if a large customer commits money up front, while a low-priced product needs many more. Letters from people with no LinkedIn history before the application read as fabricated. Name contacts in the appendix and get their permission to be called, since assessors look up the companies and may phone them.
+Rank evidence by how far it shows willingness to pay: paying customers and signed contracts first, then letters of intent and pilots, then sign-ups. Surveys show the problem exists but carry little weight on their own, and free, non-binding sign-ups cost the signer nothing. Desk research alone is weak, though small qualitative samples are accepted. A survey counts when you show who you asked and why, what you asked and why, and what the answers mean; identical-looking charts read as mass-produced. Emails and meeting notes showing a prospect's real interest also count, and a non-binding letter need not carry a price. Aim for 5 to 10 letters; a few signed letters from real buyers beat a survey of hundreds. One can be enough if a large customer commits money up front, while a low-priced product needs many more. Letters from people with no LinkedIn history before the application read as fabricated. Name contacts in the appendix and get their permission to be called, since assessors look up the companies and may phone them.
 
 Innovator International calls more than 50 people on a waiting list saying they want to buy a good first step, not a threshold. It says strong evidence for the core product is usually enough, with later products shown as pipeline, and that UK sales are not required: overseas sales are a sound base, as long as you also show UK need.
 
@@ -220,13 +220,13 @@ Send everything at the start: material sent after the assessor forms a view may 
 
 ### Waiting and Chasing
 
-Silence during the wait is normal. Bodies give no progress updates and do not expedite. Reasonable points to chase: about 4 weeks (enquiry), 40 days (note, if time is critical), 60 days (urgent note). Innovator International's pack says not to chase before day 60. Cases are investigated only after about day 50. A decision inside a week with no questions is usually a refusal.
+Silence during the wait is normal. Bodies give no progress updates and do not expedite. Reasonable points to chase: about 4 weeks (enquiry), 40 days (note, if time is critical), 60 days (urgent note). Innovator International's pack says not to chase before day 60. Cases are investigated only after about day 50. A decision inside a week with no questions is usually a refusal. If your current visa expires soon, state the date in the application itself.
 
 ---
 
 ### Interview and Due Diligence
 
-The interview is usually a recorded video call. It tests that you can explain how the numbers build up, what happens if something goes wrong and how you would cover a shortfall. Due diligence covers your identity, sanctions checks and the source of your funds.
+Innovator International says every endorsement needs a recorded video interview, a Home Office requirement, held once the application has met the criteria and before the letter is issued; a refused applicant may never be interviewed. It tests that you can explain how the numbers build up, what happens if something goes wrong and how you would cover a shortfall. Due diligence covers your identity, sanctions checks and the source of your funds.
 
 ### After a Refusal
 
@@ -292,7 +292,7 @@ By default the first accounts fall due about 2 years out, after the checkpoints.
 
 Your endorsing body meets you at 12 and 24 months and visits your main trading premises at either one; having none by 24 months puts the endorsement at risk. Attend both: an extension needs at least 2 checkpoint meetings.
 
-- **12 months:** progress should be reasonable for the time. Profit is judged against your plan, so a plan that forecast none is not expected to show it. Innovator International allows for outside shocks and says missing a 12-month goal alone does not cost the endorsement; hire when the business needs it, not to a checkpoint date.
+- **12 months:** progress should be reasonable for the time. Profit is judged against your plan, so a plan that forecast none is not expected to show it. Innovator International allows for outside shocks and says missing a 12-month goal alone does not cost the endorsement, nor does a loss on its own; hire when the business needs it, not to a checkpoint date.
 - **24 months:** the body also expects commercial progress, such as engaged customers or sales, and reviews the past year rather than future plans.
 
 Expect little contact between checkpoints. Keep your own quarterly record (dated milestones, P&Ls, management accounts) in a data room that serves the checkpoints, an extension and settlement.
@@ -347,7 +347,7 @@ Bodies count the two jobs targets as 1 target, not 2. Evidence a third target wh
 
 The Rules ask whether the business appears sustainable for the next 12 months, weighing its assets and expected income against current and planned expenses. They set no profit requirement. The test looks forward, so evidence it with accounts, bank statements and a 12-month forecast for the endorsed business itself, with sales broken down by income stream.
 
-Bodies read it more strictly than the Rules. Sales must cover all costs, market-rate salaries included (yours too: you need not draw it, but profit must be able to pay it), with no top-ups: Innovator International says founder capital cannot cover a trading shortfall at settlement, and money put in solely to reach settlement is not counted. A loss-making growth phase passes only if the original plan declared it. Sustainability is judged on the whole business, so a loss-making services arm drags it down, and no revenue at all by year 3 is a refusal.
+Bodies read it more strictly than the Rules. Sales must cover all costs, market-rate salaries included (yours too: you need not draw it, but profit must be able to pay it), with no top-ups: Innovator International says founder capital cannot cover a trading shortfall at settlement, and money put in solely to reach settlement is not counted. A loss-making growth phase passes only if the original plan declared it, and even then expect resistance: Innovator International says it has agreed with the Home Office that sustainable means profitable with market-rate salaries paid, that settlement is judged against the whole endorsed plan rather than 2 targets alone, and that a loss-making business will find a settlement endorsement very hard (no Home Office text confirms this). Plan for a profitable year 3, and keep year-3 forecasts modest enough to beat. Sustainability is judged on the whole business, so a loss-making services arm drags it down, and no revenue at all by year 3 is a refusal.
 
 Supply what the body cannot check itself: a working demo, invoices, bank statements, accounts, employment contracts and contracts for repeat or coming orders. Link each section of the update to its evidence (a shared drive works) rather than sending one bulk portfolio, and for jobs add payroll records and an org chart dated by when each role opened. The settlement assessor has not seen your checkpoint notes, so restate everything against the original plan, and describe your daily tasks rather than a title.
 
@@ -447,7 +447,7 @@ A partner who arrives with you still settles with you; one who joins later serve
 
 The Home Office contract for endorsing-body services runs to 23 October 2028, and the published notice allows an extension. Checkpoint 2 and the settlement endorsement for a 2027 grant fall after that base term unless it is extended, so the open question is who endorses then. Innovator International said before the review that it expected no changes to the route; it now rejects abolition and argues for reform instead. It says the three bodies met the committee at least twice but did not see the report before publication, and that they are writing a joint counter-report.
 
-An Innovator International director, giving a personal opinion rather than a Home Office signal, expects no change to the criteria for at least 2 years, a redesign most likely around the contract's end in late 2028, and applying under the current rules to be safe at least until mid-2028. Nothing published confirms this, so treat it as a forecast only.
+An Innovator International director, giving a personal opinion rather than a Home Office signal, expects no change to the criteria for at least 2 years, a redesign most likely around the contract's end in late 2028, and applying under the current rules to be safe at least until mid-2028. In December 2026 it repeated that, for now, the route runs as usual, and that any change is more likely to shape a successor route than the rules for founders already on it, probably not before 2028. Nothing published confirms this, so treat it as a forecast only.
 
 ## FAQ
 
