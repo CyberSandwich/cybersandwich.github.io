@@ -1,6 +1,6 @@
 ---
 description: UK Innovator Founder visa guide: requirements, endorsing bodies, business plan and evidence, fees, checkpoints and settlement (ILR) after 3 years.
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # A Guide to the Innovator Founder Visa
@@ -35,7 +35,7 @@ updated: 2026-12-09
 | **Endorsement rate** | About 1 in 5 to 1 in 4: the Migration Advisory Committee puts the 3 private bodies at 13% to 25% for new applications (2024/25); Envestors reports 34.4% (Apr 2023 to Mar 2026), Innovator International 22% for this visa alone (Apr 2023 to Oct 2026, self-reported) |
 | **Endorsement time** | Bodies report about 4 to 6 weeks |
 | **Visa decision** | Home Office target of 3 weeks from outside the UK, 8 weeks from inside |
-| **Rule changes** | Earned settlement confirmed in Nov 2026, taking effect over 2027; the Migration Advisory Committee recommended abolishing the route in Nov 2026, a proposal with no government response yet (see [Rule Changes](#rule-changes)) |
+| **Rule changes** | Earned settlement confirmed in Nov 2026; its first rules (Dec 2026) cover Skilled Workers only and leave this route unchanged, with the full model expected in 2028; the Migration Advisory Committee recommended abolishing the route in Nov 2026, a proposal with no government response yet (see [Rule Changes](#rule-changes)) |
 
 ## How It Works
 
@@ -426,11 +426,11 @@ Innovator International says a change cannot touch founders already endorsed and
 
 - **Already on the visa:** pay yourself a payroll salary of at least the full-time National Living Wage, which also clears earned settlement's £12,571, and keep a third settlement target in reach in case the bar rises.
 - **Planning to apply:** budget for a 5-year path to settlement, and keep a second route open. The committee found Global Talent largely working and recommends only small changes to it.
-- **Watch** each Statement of Changes, starting with the earned settlement rules from December 2026.
+- **Watch** each Statement of Changes: the first earned settlement rules (December 2026) left this route alone, so a later one will set its settlement period.
 
 ### Earned Settlement
 
-The government confirmed earned settlement on 2 November 2026. The standard wait for settlement rises from 5 to 10 years, with a 3-year path kept for a "Highest Talent Group". The government's own estimates place Innovator Founder and Global Talent holders in that group, but the group was left subject to the Migration Advisory Committee's review, which has since recommended 5 years for this route (see above), and your most recent grant must be on the Innovator Founder route to use it. Rules start to be laid from December 2026 and take effect over 2027; none are in the Immigration Rules yet. Founders already on the route get no transitional protection: only care workers and some health and education workers who arrived before May 2025 keep 5 years.
+The government confirmed earned settlement on 2 November 2026. The standard wait for settlement rises from 5 to 10 years, with a 3-year path kept for a "Highest Talent Group". The government's own estimates place Innovator Founder and Global Talent holders in that group, but the group was left subject to the Migration Advisory Committee's review, which has since recommended 5 years for this route (see above), and your most recent grant must be on the Innovator Founder route to use it. The first rules, laid on 10 December 2026, cover Skilled Workers only: from 27 January 2027 they settle after 10 years, or after 5 on a salary of at least £50,271. They do not change the Innovator Founder rules or its 3-year settlement, and neither they nor the Home Office's impact assessment name the route or a "Highest Talent Group". The Home Office expects the full model in 2028, so this route's settlement period under earned settlement is still undecided. Time on this route still counts toward Skilled Worker settlement if you later switch. Founders already on the route get no transitional protection: only care workers and some health and education workers who arrived before May 2025 keep 5 years.
 
 On top of the route's own targets, every applicant must meet new mandatory requirements:
 
@@ -513,6 +513,7 @@ Usually 12 months after ILR (straight away if you are married to a British citiz
 - [Indefinite Leave to Remain for Innovator Founders](https://www.gov.uk/indefinite-leave-to-remain-innovator-visa)
 - [British citizenship](https://www.gov.uk/british-citizenship)
 - [Earned settlement consultation and government response](https://www.gov.uk/government/consultations/earned-settlement)
+- [Statement of changes HC 791 (first earned settlement rules)](https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026)
 - [Migration Advisory Committee: Review of talent routes](https://www.gov.uk/government/publications/talent-routes-review)
 
 ### Statistics
