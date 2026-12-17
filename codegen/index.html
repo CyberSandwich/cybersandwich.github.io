@@ -14,6 +14,7 @@
 #qrC{display:block;image-rendering:pixelated;width:100%;aspect-ratio:1;border-radius:4px}
 #qrType .seg:nth-child(-n+3){border-bottom:1px solid var(--bdr2)}
 #qrFields .inp{min-height:46px}
+#qrFields .seg{min-height:45px}
 .inp.dt{align-items:center;padding-left:20px;cursor:pointer}
 .inp.dt input{min-width:0;text-align:right;cursor:pointer}
 .inp.dt input::-webkit-date-and-time-value{text-align:right}
@@ -150,10 +151,10 @@ function buildEmail(v){
   return{text:'mailto:'+v.to.trim()+(q.length?'?'+q.join('&'):'')};
 }
 /* Field: k key, ph placeholder or row label, name (in errors, defaults to ph), req, raw (no autocapitalize),
-   type (input type; 'datetime-local' gets a labelled row, 'switch' a check row whose value is '1' or '') */
+   type (input type; 'datetime-local' gets a labelled row, 'allday' a Timed | All Day seg row whose value is '1' or '') */
 var TYPES=[
   {name:'Text'},
-  {name:'Event',build:buildEvent,fields:[{k:'title',ph:'Title',req:1},{k:'start',ph:'Starts',name:'Start',req:1,type:'datetime-local'},{k:'end',ph:'Ends',type:'datetime-local'},{k:'allday',ph:'All Day',type:'switch'},{k:'loc',ph:'Location'}]},
+  {name:'Event',build:buildEvent,fields:[{k:'title',ph:'Title',req:1},{k:'allday',type:'allday',opts:['Timed','All Day']},{k:'start',ph:'Starts',name:'Start',req:1,type:'datetime-local'},{k:'end',ph:'Ends',type:'datetime-local'},{k:'loc',ph:'Location'}]},
   {name:'Wi-Fi',build:buildWifi,fields:[{k:'ssid',ph:'Network',req:1,raw:1},{k:'pass',ph:'Password',raw:1}]},
   {name:'Contact',build:buildContact,fields:[{k:'name',ph:'Name',req:1},{k:'tel',ph:'Phone',type:'tel'},{k:'email',ph:'Email',type:'email',raw:1},{k:'org',ph:'Company'},{k:'url',ph:'Website',type:'url',raw:1}]},
   {name:'Phone',build:buildPhone,fields:[{k:'num',ph:'Number',req:1,type:'tel'}]},
@@ -307,29 +308,24 @@ qrIn.addEventListener('input',function(){_cg.autoGrow(qrIn);genQRD()});
 /* Types: each card of fields is built once and shown with style.display (.inp-row is flex, so hidden would not apply).
    Values survive switching type. A native picker shows no placeholder (iOS leaves it blank), so it gets a labelled row */
 function mkLabel(text){var l=document.createElement('span');l.className='slbl';l.textContent=text;return l}
-/* All Day as a check row (the site's toggle, as in fp16a and palit). Its value setter swaps Starts and Ends between
-   date-time and date pickers, keeping each one's time to restore */
-function mkSwitch(f,t){
-  var row=document.createElement('div');row.className='srow';row.tabIndex=0;row.setAttribute('role','checkbox');
-  var chk=document.createElement('span');chk.className='bg-chk';chk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 12 9 17 20 6"/></svg>';
-  row.appendChild(mkLabel(f.ph));row.appendChild(chk);
-  var sw={focus:function(){row.focus()}};
-  Object.defineProperty(sw,'value',{get:function(){return row.classList.contains('sel')?'1':''},set:function(v){
-    var on=!!v;
-    if(on===!!sw.value)return;
-    row.classList.toggle('sel',on);row.setAttribute('aria-checked',on?'true':'false');
+/* Timed | All Day as a two-column seg row (the type card's control). All Day swaps Starts and Ends to date pickers,
+   keeping each one's time to restore. Its value is '1' (All Day) or '', so Reset's value='' returns it to Timed */
+function mkAllDay(f,t,box){
+  var g={type:'seg',formats:f.opts,def:0,onChange:function(i){
     ['start','end'].forEach(function(k){
       var inp=t.inputs[k],d=localDate(inp.value);
-      if(d&&on)inp._time=[d.getHours(),d.getMinutes()];
-      if(d&&!on)d.setHours.apply(d,inp._time||[k==='start'?9:10,0]);
-      inp.type=on?'date':'datetime-local';
-      inp.value=d?pickerValue(d,on):'';
+      if(d&&i)inp._time=[d.getHours(),d.getMinutes()];
+      if(d&&!i)d.setHours.apply(d,inp._time||[k==='start'?9:10,0]);
+      inp.type=i?'date':'datetime-local';
+      inp.value=d?pickerValue(d,!!i):'';
     });
-  }});
-  function toggle(){sw.value=sw.value?'':'1';genQRS()}
-  row.addEventListener('click',toggle);
-  row.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
-  return{el:row,ctl:sw};
+    genQRS();
+  }};
+  _cg.initSettings(box,[g]);
+  g._row.classList.add('c2');
+  var ctl={focus:function(){g._row.querySelector('.seg').focus()}};
+  Object.defineProperty(ctl,'value',{get:function(){return g._cur()?'1':''},set:function(v){g._set(v?1:0)}});
+  return ctl;
 }
 function prefillStart(){var d=new Date();d.setHours(d.getHours()+1,0,0,0);TYPES[1].inputs.start.value=pickerValue(d,false)}
 TYPES.forEach(function(t){
@@ -338,7 +334,7 @@ TYPES.forEach(function(t){
   var box=document.createElement('div');box.className='inp-fields';row.appendChild(box);
   t.inputs={};
   t.fields.forEach(function(f){
-    if(f.type==='switch'){var s=mkSwitch(f,t);box.appendChild(s.el);t.inputs[f.k]=s.ctl;return}
+    if(f.type==='allday'){t.inputs[f.k]=mkAllDay(f,t,box);return}
     var picker=f.type==='datetime-local';
     var wrap=document.createElement(picker?'label':'div');wrap.className=picker?'inp dt':'inp';
     var inp=document.createElement('input');
