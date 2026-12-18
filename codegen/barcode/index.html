@@ -56,7 +56,6 @@
     <a href="/">Home</a>
     <a href="/codegen/">QR</a>
     <a href="/codegen/barcode/" class="active">Barcode</a>
-    <a href="/codegen/aztec/">Aztec</a>
   </div>
   <div class="tabs"><button id="theme-btn" class="theme-toggle" aria-label="Toggle Theme"></button></div>
 </nav>
@@ -504,7 +503,7 @@ _base.setupDragDrop({overlay:$('dropOv'),onDrop:function(files,text){
   else if(files.length)_base.notify('Unsupported File Type',false);
 }});
 
-_base.onKey({ctrl:{s:function(e){e.preventDefault();$('bcDl').click()},c:function(e){if(!getSelection().toString()){e.preventDefault();$('bcCp').click()}}},'2':function(){location.href='/codegen/'},ArrowLeft:function(){location.href='/codegen/'},'4':function(){location.href='/codegen/aztec/'},ArrowRight:function(){location.href='/codegen/aztec/'},'/':function(e){e.preventDefault();bcIn.focus()},Enter:function(e){if(document.activeElement.classList.contains('preview')){e.preventDefault();document.activeElement.click()}},' ':function(e){if(document.activeElement.classList.contains('preview')){e.preventDefault();document.activeElement.click()}},l:function(){bcGroups1[3]._set(0)},d:function(){bcGroups1[3]._set(1)},c:function(){bcGroups1[3]._set(2)},p:function(){bcGroups2[0]._set(0)},s:function(){if(camRow)camRow.click()},j:function(){bcGroups2[0]._set(2)},']':function(){bcGroups1[2]._inc()},'[':function(){bcGroups1[2]._dec()},h:function(){bcGroups1[0]._next()},';':function(){bcGroups2[1]._dec()},"'":function(){bcGroups2[1]._inc()},v:function(){$('bcPs').click()},r:function(){$('bcRs').click()},Escape:function(){var n=document.querySelector('.notif');if(n)n.click()}});
+_base.onKey({ctrl:{s:function(e){e.preventDefault();$('bcDl').click()},c:function(e){if(!getSelection().toString()){e.preventDefault();$('bcCp').click()}}},'2':function(){location.href='/codegen/'},ArrowLeft:function(){location.href='/codegen/'},'/':function(e){e.preventDefault();bcIn.focus()},Enter:function(e){if(document.activeElement.classList.contains('preview')){e.preventDefault();document.activeElement.click()}},' ':function(e){if(document.activeElement.classList.contains('preview')){e.preventDefault();document.activeElement.click()}},l:function(){bcGroups1[3]._set(0)},d:function(){bcGroups1[3]._set(1)},c:function(){bcGroups1[3]._set(2)},p:function(){bcGroups2[0]._set(0)},s:function(){if(camRow)camRow.click()},j:function(){bcGroups2[0]._set(2)},']':function(){bcGroups1[2]._inc()},'[':function(){bcGroups1[2]._dec()},h:function(){bcGroups1[0]._next()},';':function(){bcGroups2[1]._dec()},"'":function(){bcGroups2[1]._inc()},v:function(){$('bcPs').click()},r:function(){$('bcRs').click()},Escape:function(){var n=document.querySelector('.notif');if(n)n.click()}});
 
 /* Resize + Visibility */
 var resizeRaf=0;

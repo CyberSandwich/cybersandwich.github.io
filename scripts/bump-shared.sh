@@ -151,7 +151,7 @@ set_ver() {
 ALL_HTMLS=("${SUB_HTMLS[@]}" "$MAIN_HTML")
 
 # Codegen HTML files (consumers of codegen/shared.js and codegen/shared.css)
-CODEGEN_HTMLS=("./codegen/index.html" "./codegen/barcode/index.html" "./codegen/aztec/index.html")
+CODEGEN_HTMLS=("./codegen/index.html" "./codegen/barcode/index.html")
 
 # ImageOpt HTML files (consumers of imageopt/shared.js and imageopt/shared.css)
 IMAGEOPT_HTMLS=("./imageopt/index.html" "./imageopt/png/index.html")

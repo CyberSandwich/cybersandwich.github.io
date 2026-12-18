@@ -13,7 +13,7 @@
 ## Projects
 - [menuva (Retired)](https://menuva.co.uk) — Digital restaurant menu platform, still live but no longer maintained
 - [ClearView](https://saputra.co.uk/clearview/) — Screenshot prettifier
-- [CodeGen](https://saputra.co.uk/codegen/) — QR, barcode, and Aztec code generator
+- [CodeGen](https://saputra.co.uk/codegen/) — QR and barcode generator
 - [Iconic](https://saputra.co.uk/iconic/) — Search and copy Lucide SVG icons
 - [ImageOpt](https://saputra.co.uk/imageopt/) — JPEG and PNG image optimizer
 - [MockupGen](https://saputra.co.uk/mockup/) — iPhone mockup generator
