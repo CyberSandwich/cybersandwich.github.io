@@ -47,7 +47,7 @@ html[data-theme="dark"] .inp.dt input{color-scheme:dark}
   </div>
   <div class="tabs"><button id="theme-btn" class="theme-toggle" aria-label="Toggle Theme"></button></div>
 </nav>
-<script src="/codegen/shared.js?v=6"></script>
+<script src="/codegen/shared.js?v=7"></script>
 <script>
 /* qr-creator v0.14.0 - https://larsjung.de/jquery-qrcode/ - MIT
    PATCHED: w() picks the mode (digits = Numeric 1; digits, capitals, space and $%*+-./: = Alphanumeric 2; else Byte 4),
@@ -99,8 +99,13 @@ function hash36(s){for(var h=2166136261,i=0;i<s.length;i++)h=Math.imul(h^s.charC
 /* Native picker values ('YYYY-MM-DD' or 'YYYY-MM-DDTHH:MM') read as local time; new Date() would read a bare date as UTC */
 function localDate(s){
   var m=/^(\d{4,})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d))?/.exec(s);
-  return m?new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):null;
+  if(!m)return null;
+  var d=new Date(2000,0,1,+(m[4]||0),+(m[5]||0));
+  d.setFullYear(+m[1],m[2]-1,+m[3]); /* the Date constructor reads years 0-99 as 19xx */
+  return d;
 }
+/* An unpaired surrogate makes encodeURIComponent throw and the UTF-8 encoder emit garbage */
+function fixSurr(s){return s.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g,function(m){return m.length===2?m:'\uFFFD'})}
 function pickerValue(d,allDay){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+(allDay?'':'T'+pad2(d.getHours())+':'+pad2(d.getMinutes()))}
 /* All Day uses dates only, with an exclusive end date. No End = 1 hour, or 1 day if All Day */
 function eventTimes(v){
@@ -139,15 +144,19 @@ function buildContact(v){
   L.push('END:VCARD');
   return{text:L.join(CRLF)};
 }
+/* Letters ("ext", vanity numbers) would silently lose their meaning; any other separator (dash, slash) is dropped. After +, (0) is a trunk prefix */
 function buildPhone(v){
-  var n=v.num.trim(),d=n.replace(/\D/g,'');
+  var n=v.num.trim();
+  if(/[a-z]/i.test(n))return{err:'Enter Number'};
+  if(n.charAt(0)==='+')n=n.replace(/\(0\)/,'');
+  var d=n.replace(/\D/g,'');
   return d?{text:'tel:'+(n.charAt(0)==='+'?'+':'')+d}:{err:'Enter Number'};
 }
 function buildEmail(v){
-  var q=[];
+  var q=[],to=encodeURIComponent(v.to.trim().replace(/\s*,\s*/g,',')).replace(/%40/g,'@').replace(/%2C/gi,',');
   if(v.sub.trim())q.push('subject='+encodeURIComponent(v.sub.trim()));
   if(v.body.trim())q.push('body='+encodeURIComponent(v.body.trim()));
-  return{text:'mailto:'+v.to.trim()+(q.length?'?'+q.join('&'):'')};
+  return{text:'mailto:'+to+(q.length?'?'+q.join('&'):'')};
 }
 /* Field: k key, ph placeholder or row label, name (in errors, defaults to ph), req, raw (no autocapitalize),
    type (input type; 'datetime-local' gets a labelled row, 'allday' a Timed | All Day seg row whose value is '1' or '') */
@@ -163,6 +172,7 @@ function payload(t,v){
   for(var i=0;i<t.fields.length;i++){var f=t.fields[i];if(f.req&&!v[f.k].trim())return{err:'Enter '+(f.name||f.ph)}}
   return t.build(v);
 }
+function typeValues(t){var v={};t.fields.forEach(function(f){v[f.k]=fixSurr(t.inputs[f.k].value)});return v}
 /* End payloads */
 
 /* Constants */
@@ -172,7 +182,9 @@ var MARGINS=[0,8,16,24,32,48,64];
 var FMTS=['PNG','SVG','JPEG'];
 
 /* State */
-var qrS={ec:2,sizeIdx:16,marginIdx:4,style:0,fmt:0,exactSz:0};
+/* size is the stepper's VALUE (its steps array grows when `o` splices one in); exact = export at one pixel per module */
+var SIZE_DEF=15;
+var qrS={ec:2,size:QRSIZES[SIZE_DEF],marginIdx:4,style:0,fmt:0,exact:0};
 
 /* Icons */
 var IC={
@@ -199,12 +211,15 @@ var qrIn=$('qrIn'),qrC=$('qrC'),qrPv=$('qrPv');
 var qrCtx=qrC.getContext('2d');
 var qrExpC=document.createElement('canvas'),qrExpCtx;
 var curType=0;
-function typeValues(t){var v={};t.fields.forEach(function(f){v[f.k]=t.inputs[f.k].value});return v}
-function qrPayload(){var t=TYPES[curType];return t.fields?payload(t,typeValues(t)):{text:qrIn.value.trim()}}
+function qrPayload(){var t=TYPES[curType];return t.fields?payload(t,typeValues(t)):{text:fixSurr(qrIn.value.trim())}}
 function qrText(){return qrPayload().text||'saputra.co.uk'}
 function firstInput(){var t=TYPES[curType];return t.fields?t.inputs[t.fields[0].k]:qrIn}
 /* A type with a missing or unreadable field previews the placeholder, but never exports it */
-function exportOk(btn){var p=qrPayload();if(!p.err)return true;_base.notify(p.err,false);_base.feedback(btn,'err-fb','Error');return false}
+function exportOk(btn){
+  var p=qrPayload(),msg=p.err||(getCachedMatrix(qrText(),qrS.ec)?'':'Too Long');
+  if(!msg)return true;
+  _base.notify(msg,false);_base.feedback(btn,'err-fb','Error');return false;
+}
 function reGen(force){genQR(force)}
 
 function scanOk(btn,cpBtn,result){
@@ -221,13 +236,30 @@ function scanBlob(blob,psBtn,cpBtn){
 }
 
 /* QR Rendering */
-var qrKey='',matKey='',matCache=null;
+var qrKey='',matKey='',matCache=null,tooLong=false;
+/* Null results are cached too, so a too-long text costs one 40-version retry, not one per redraw */
 function getCachedMatrix(text,ec){
   var k=text+'|'+ec;
-  if(k===matKey&&matCache)return matCache;
+  if(k===matKey)return matCache;
   matKey=k;
   try{matCache=getQRMatrix(text,EC[ec])}catch(e){matCache=null}
   return matCache;
+}
+/* The one geometry for preview, PNG and SVG: whole-pixel modules, centred, margin (CSS px m of 300) kept to a 4-module quiet zone.
+   drawQR derives the same module size and offset from (sz, g.m). Null when a module would be under 1 px */
+function qrGeom(count,sz,m){
+  if(m>0){
+    m=Math.max(m,4*Math.floor(sz/(count+8)));
+    var m4=4*Math.floor((sz-2*m)/count);
+    if(m<m4&&sz-2*m4>=count)m=m4; /* leftover space rounded the module up: widen so the zone is still 4 modules, unless that leaves no room */
+  }
+  var area=sz-2*m,mod=Math.floor(area/count);
+  return mod<1?null:{sz:sz,m:m,mod:mod,off:m+Math.floor((area-mod*count)/2)};
+}
+/* Exports use 300 CSS px for the margin scale (the old fallback width), so one setting gives one file on every device */
+function exportGeom(qr){
+  var sz=qrS.exact?qr.count:qrS.size;
+  return qrGeom(qr.count,sz,qrS.exact?0:Math.round(MARGINS[qrS.marginIdx]/300*sz));
 }
 function genQR(force){
   var text=qrText();
@@ -236,30 +268,35 @@ function genQR(force){
   if(!force&&key===qrKey)return;
   qrKey=key;
   var qr=getCachedMatrix(text,qrS.ec);
-  if(!qr)return;
+  if(!qr){
+    qrKey='';qrCtx.clearRect(0,0,qrC.width,qrC.height);
+    if(!tooLong){tooLong=true;_base.notify('Too Long',false)}
+    return;
+  }
+  tooLong=false;
   var st=_cg.STYLES[qrS.style];
   var dpr=window.devicePixelRatio||2;
   var sz=Math.max(1,Math.round(w*dpr));
-  var marginPhys=Math.round(MARGINS[qrS.marginIdx]/w*sz);
+  var g=qrGeom(qr.count,sz,Math.round(MARGINS[qrS.marginIdx]/w*sz));
   qrC.width=sz;qrC.height=sz;
-  _cg.drawQR(qrCtx,qr,st,sz,marginPhys);
-  _cg.drawCropMarks(qrC,qrS.style,marginPhys,qrCtx);
+  if(!g)return;
+  _cg.drawQR(qrCtx,qr,st,sz,g.m);
+  _cg.drawCropMarks(qrC,qrS.style,g.m,qrCtx);
 }
 
+/* Callers draw and read the shared canvas synchronously (toBlob and drawImage snapshot it), then free it */
 function hiResQR(){
-  var text=qrText();
-  var qr=getCachedMatrix(text,qrS.ec);
-  if(!qr)return null;
+  var qr=getCachedMatrix(qrText(),qrS.ec);
+  var g=qr&&exportGeom(qr);
+  if(!g)return null;
   var st=_cg.STYLES[qrS.style];
-  var exportSz=qrS.exactSz||QRSIZES[qrS.sizeIdx];
-  var w=qrC.offsetWidth||300;
-  var exportMargin=qrS.exactSz?0:Math.round(MARGINS[qrS.marginIdx]/w*exportSz);
   if(!qrExpCtx)qrExpCtx=qrExpC.getContext('2d');
-  qrExpC.width=exportSz;qrExpC.height=exportSz;
-  _cg.drawQR(qrExpCtx,qr,st,exportSz,exportMargin);
-  _cg.quantizeCanvas(qrExpCtx,exportSz,exportSz,!!st.bg);
+  qrExpC.width=g.sz;qrExpC.height=g.sz;
+  _cg.drawQR(qrExpCtx,qr,st,g.sz,g.m);
+  _cg.quantizeCanvas(qrExpCtx,g.sz,g.sz,!!st.bg);
   return qrExpC;
 }
+function freeExp(){qrExpC.width=qrExpC.height=0}
 
 /* QR Matrix: read straight from the encoder. Sampling a 177px render, as before, misread every symbol from
    version 17 (85 modules) up, so long codes exported unreadable */
@@ -276,13 +313,10 @@ function getQRMatrix(text,ecLevel){
 }
 
 function qrSVG(){
-  var text=qrText();
-  var st=_cg.STYLES[qrS.style];
-  var exportSz=qrS.exactSz||QRSIZES[qrS.sizeIdx];
-  var w=qrC.offsetWidth||300;
-  var exportMargin=qrS.exactSz?0:Math.round(MARGINS[qrS.marginIdx]/w*exportSz);
-  var qr=getCachedMatrix(text,qrS.ec);
-  var modSz=(exportSz-2*exportMargin)/qr.count;
+  var qr=getCachedMatrix(qrText(),qrS.ec);
+  var g=qr&&exportGeom(qr);
+  if(!g)return null;
+  var st=_cg.STYLES[qrS.style],exportSz=g.sz,modSz=g.mod,off=g.off;
   var p=['<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+exportSz+' '+exportSz+'" width="'+exportSz+'" height="'+exportSz+'">'];
   if(st.bg)p.push('<rect width="'+exportSz+'" height="'+exportSz+'" fill="'+st.bg+'"/>');
   p.push('<g fill="'+st.fg+'" shape-rendering="crispEdges">');
@@ -292,7 +326,7 @@ function qrSVG(){
       if(qr.matrix[r][c]){
         var start=c;
         while(c<qr.count&&qr.matrix[r][c])c++;
-        p.push('<rect x="'+(exportMargin+start*modSz).toFixed(2)+'" y="'+(exportMargin+r*modSz).toFixed(2)+'" width="'+((c-start)*modSz).toFixed(2)+'" height="'+modSz.toFixed(2)+'"/>');
+        p.push('<rect x="'+(off+start*modSz)+'" y="'+(off+r*modSz)+'" width="'+((c-start)*modSz)+'" height="'+modSz+'"/>');
       }else c++;
     }
   }
@@ -312,9 +346,15 @@ function mkLabel(text){var l=document.createElement('span');l.className='slbl';l
 function mkAllDay(f,t,box){
   var g={type:'seg',formats:f.opts,def:0,onChange:function(i){
     ['start','end'].forEach(function(k){
-      var inp=t.inputs[k],d=localDate(inp.value);
+      var inp=t.inputs[k];
+      if((inp.type==='date')===!!i)return;
+      var d=localDate(inp.value);
       if(d&&i)inp._time=[d.getHours(),d.getMinutes()];
-      if(d&&!i)d.setHours.apply(d,inp._time||[k==='start'?9:10,0]);
+      if(d&&!i){
+        /* No remembered time: Start 09:00, End one hour after Start (capped at 23:59 so it stays on the same day) */
+        var s=k==='end'&&localDate(t.inputs.start.value),sh=s?s.getHours():9;
+        d.setHours.apply(d,inp._time||(k==='start'?[9,0]:s?[Math.min(sh+1,23),sh>22?59:s.getMinutes()]:[10,0]));
+      }
       inp.type=i?'date':'datetime-local';
       inp.value=d?pickerValue(d,!!i):'';
     });
@@ -363,26 +403,37 @@ _cg.initSettings($('qrType'),[qrTypeGroup]);
 /* QR Settings */
 var qrGroups1=[
   {type:'stepper',icon:IC.shield,steps:[7,15,25,30],def:2,format:function(v){return '~'+v+'% EC'},onChange:function(i){qrS.ec=i;genQRS()}},
-  {type:'stepper',icon:IC.crop,steps:MARGINS,def:4,format:function(v){return v+' px Margin'},onChange:function(i){qrS.marginIdx=i;qrS.exactSz=0;genQRS()}},
+  {type:'stepper',icon:IC.crop,steps:MARGINS,def:4,format:function(v){return v+' px Margin'},onChange:function(i){qrS.marginIdx=i;qrS.exact=0;genQRS()}},
   {type:'seg',formats:['Light','Dark','Clear'],def:0,disable:function(i){return i===2&&qrS.fmt===2},onChange:function(i){qrS.style=i;_cg.updatePvStyle(qrPv,i);genQRS()}}
 ];
 _cg.initSettings($('qrCh1'),qrGroups1);
 var qrGroups2=[
   {type:'seg',formats:FMTS,def:0,onChange:function(i){qrS.fmt=i;qrGroups2[1]._row.classList.toggle('disabled',i===1);if(i===2&&qrS.style===2)_cg.resetGroup(qrGroups1[2]);else qrGroups1[2]._rebuild()}},
-  {type:'stepper',icon:IC.maximize,steps:QRSIZES,def:15,format:function(v){return v+' \u00D7 '+v},onChange:function(i){qrS.sizeIdx=i;qrS.exactSz=0}}
+  {type:'stepper',icon:IC.maximize,steps:QRSIZES,def:SIZE_DEF,format:function(v){return v+' \u00D7 '+v},onChange:function(i){qrS.size=qrGroups2[1].steps[i];qrS.exact=0}}
 ];
 _cg.initSettings($('qrCh2'),qrGroups2);
 
-$('qrCp').onclick=function(){if(!exportOk(this))return;var c=hiResQR();if(c)_cg.copyCanvas(c,this,{value:qrPayload().text})};
+/* A matrix that fits no module size (under 1 px) is an error, never a blank file */
+function exportFail(btn){_base.notify('Error',false);_base.feedback(btn,'err-fb','Error')}
+$('qrCp').onclick=function(){
+  var btn=this;
+  if(!exportOk(btn))return;
+  try{
+    var c=hiResQR();
+    if(c){_cg.copyCanvas(c,btn,{value:qrPayload().text});freeExp()}
+    else exportFail(btn);
+  }catch(e){exportFail(btn)}
+};
 $('qrDl').onclick=function(){
   var btn=this;
   if(!exportOk(btn))return;
   try{
     var svg=qrS.fmt===1?qrSVG():null;
     var canvas=qrS.fmt!==1?hiResQR():null;
-    if(!canvas&&!svg){_base.feedback(btn,'err-fb','Error');return}
+    if(!canvas&&!svg){exportFail(btn);return}
     _cg.downloadExport(canvas,svg,qrS.fmt,_cg.dlName('qrcode',firstInput()),btn);
-  }catch(e){_base.feedback(btn,'err-fb','Error')}
+    if(canvas)freeExp();
+  }catch(e){exportFail(btn)}
 };
 
 /* Paste + Scan */
@@ -396,12 +447,13 @@ function handlePaste(btn){
       for(var x=0;x<items.length;x++){
         var it=items[x],imgType=null;
         for(var y=0;y<it.types.length;y++){if(it.types[y].indexOf('image/')===0){imgType=it.types[y];break}}
-        if(imgType){it.getType(imgType).then(function(blob){scanImage(blob).then(onScanResult).catch(function(){scanFail(btn)})});return}
+        if(imgType){it.getType(imgType).then(function(blob){return scanImage(blob).then(onScanResult)}).catch(function(){scanFail(btn)});return}
       }
       _base.feedback(btn,'err-fb',_cg.NF);
     }).catch(function(){_base.feedback(btn,'err-fb','No Access')});
   }
   if(!navigator.clipboard){_base.feedback(btn,'err-fb','No Access');return}
+  if(typeof navigator.clipboard.readText!=='function'){tryImages();return}
   navigator.clipboard.readText().then(function(text){
     if(text){setInput(text);_base.feedback(btn,'ps-fb','Pasted')}
     else tryImages();
@@ -415,18 +467,26 @@ function loadJsQR(){
 }
 var scanC=document.createElement('canvas');
 var scanCtx=scanC.getContext('2d',{willReadFrequently:true});
-function decodeImg(img){
-  if(!img||!img.width||!img.height)return Promise.resolve(null);
-  loadJsQR();
-  if(typeof jsQR==='undefined')return Promise.resolve(null);
-  var w=img.width,h=img.height,max=800;
+/* One jsQR pass over src (sw x sh) scaled down to at most max px; the camera loop shares it */
+function decodePass(src,sw,sh,max){
+  var w=sw,h=sh;
   if(w>max||h>max){var s=max/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s)}
   w=Math.max(1,w);h=Math.max(1,h);
   scanC.width=w;scanC.height=h;
-  scanCtx.drawImage(img,0,0,w,h);
-  var d=scanCtx.getImageData(0,0,w,h);
-  var r=jsQR(d.data,d.width,d.height);
-  return Promise.resolve(r?{rawValue:r.data}:null);
+  scanCtx.drawImage(src,0,0,w,h);
+  var d=scanCtx.getImageData(0,0,w,h),r=jsQR(d.data,d.width,d.height);
+  return r?{rawValue:r.data}:null;
+}
+/* A fast 800 px pass first; a small code in a big photo only resolves at 2000 px */
+function decodeImg(img){
+  try{
+    if(!img||!img.width||!img.height)return Promise.resolve(null);
+    loadJsQR();
+    if(typeof jsQR==='undefined')return Promise.resolve(null);
+    var w=img.width,h=img.height,r=decodePass(img,w,h,800);
+    if(!r&&Math.max(w,h)>800)r=decodePass(img,w,h,2000);
+    return Promise.resolve(r);
+  }finally{if(img&&img.close)img.close()}
 }
 function scanImage(blob){return _cg.scanImage(blob,decodeImg)}
 
@@ -439,7 +499,8 @@ function setInput(text){
 $('qrPs').onclick=function(){handlePaste(this)};
 
 /* Camera scanning */
-var camStream=null,camVideo=null,camWrap=null,camScanning=false,camFacing='environment';
+/* camGen: startCam and stopCam bump it, so a late getUserMedia result or an old loop sees it is stale and quits */
+var camStream=null,camVideo=null,camWrap=null,camScanning=false,camFacing='environment',camGen=0;
 var camCard,camRow,camLbl,camChip;
 (function(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
@@ -467,34 +528,34 @@ var camCard,camRow,camLbl,camChip;
   camCard=card;camRow=row;camLbl=sp;camChip=chip;chipWrap._wrap=chipWrap;chip._wrap=chipWrap;
   row.addEventListener('click',function(e){if(e.target===chip||e.target===chipWrap)return;if(camScanning)stopCam();else startCam()});
 })();
+function nextCam(gen){requestAnimationFrame(function(){camLoop(gen)})}
 function startCam(){
+  var gen=++camGen;
   camScanning=true;
   camLbl.textContent='Stop';camRow.classList.add('cam-active');
   camCard.parentNode.insertBefore(camWrap,camCard.nextSibling);
   camWrap.style.display='';
   camChip.textContent=camFacing==='environment'?'Front Camera':'Rear Camera';camChip._wrap.style.display='';
   navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing,width:{ideal:1280},height:{ideal:1280}}}).then(function(stream){
+    if(gen!==camGen){stream.getTracks().forEach(function(t){t.stop()});return}
     camStream=stream;camVideo.srcObject=stream;camVideo.play();
     var track=stream.getVideoTracks()[0];
     if(track){try{track.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}}
-    requestAnimationFrame(camLoop);
-  }).catch(function(){_base.notify('Camera Access Denied',false);stopCam()});
+    nextCam(gen);
+  }).catch(function(){if(gen!==camGen)return;_base.notify('Camera Access Denied',false);stopCam()});
 }
 var camLastT=0;
-function camLoop(){
-  if(!camScanning)return;
+function camLoop(gen){
+  if(!camScanning||gen!==camGen)return;
   var now=performance.now();
   if(now-camLastT>150&&camVideo.readyState>=2){
     camLastT=now;
     var fn=function(){
       loadJsQR();if(typeof jsQR==='undefined')return Promise.resolve(null);
-      var w=camVideo.videoWidth,h=camVideo.videoHeight,max=800;
-      if(w>max||h>max){var s=max/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s)}
-      w=Math.max(1,w);h=Math.max(1,h);scanC.width=w;scanC.height=h;scanCtx.drawImage(camVideo,0,0,w,h);
-      var d=scanCtx.getImageData(0,0,w,h),r=jsQR(d.data,d.width,d.height);
-      return Promise.resolve(r?{rawValue:r.data}:null);
+      return Promise.resolve(decodePass(camVideo,camVideo.videoWidth,camVideo.videoHeight,800));
     };
     fn().then(function(r){
+      if(gen!==camGen)return;
       if(r&&r.rawValue){
         var val=r.rawValue,display=val.length>40?val.substring(0,37)+'...':val;
         setInput(val);_base.copyText(val);
@@ -502,11 +563,11 @@ function camLoop(){
         _base.notify(display,true,function(){_base.copyText(val,function(){_base.feedback(cpBtn,'ok','Copied')})});
         stopCam();return;
       }
-      if(camScanning)requestAnimationFrame(camLoop);
-    }).catch(function(){if(camScanning)requestAnimationFrame(camLoop)});
+      nextCam(gen);
+    }).catch(function(){if(gen===camGen)nextCam(gen)});
     return;
   }
-  requestAnimationFrame(camLoop);
+  nextCam(gen);
 }
 function switchCam(){
   camFacing=camFacing==='environment'?'user':'environment';
@@ -515,7 +576,7 @@ function switchCam(){
   camScanning=false;startCam();
 }
 function stopCam(){
-  camScanning=false;camFacing='environment';if(camWrap)camWrap.style.display='none';
+  camGen++;camScanning=false;camFacing='environment';if(camWrap)camWrap.style.display='none';
   if(camLbl)camLbl.textContent='Scan';
   if(camRow)camRow.classList.remove('cam-active');
   if(camChip)camChip._wrap.style.display='none';
@@ -571,14 +632,14 @@ _base.setupDragDrop({overlay:$('dropOv'),onDrop:function(files,text){
   }
 }});
 
-_base.onKey({ctrl:{s:function(e){e.preventDefault();$('qrDl').click()},c:function(e){var a=document.activeElement;if(a&&a.selectionStart!=null&&a.selectionStart!==a.selectionEnd)return;if(!getSelection().toString()){e.preventDefault();$('qrCp').click()}}},'3':function(){location.href='/codegen/barcode/'},ArrowRight:function(){location.href='/codegen/barcode/'},'/':function(e){e.preventDefault();firstInput().focus()},Enter:function(e){if(document.activeElement.classList.contains('preview')){e.preventDefault();document.activeElement.click()}},' ':function(e){if(document.activeElement.classList.contains('preview')){e.preventDefault();document.activeElement.click()}},l:function(){qrGroups1[2]._set(0)},d:function(){qrGroups1[2]._set(1)},c:function(){qrGroups1[2]._set(2)},p:function(){qrGroups2[0]._set(0)},s:function(){if(camRow)camRow.click()},j:function(){qrGroups2[0]._set(2)},'=':function(){qrGroups1[0]._inc()},'-':function(){qrGroups1[0]._dec()},']':function(){qrGroups1[1]._inc()},'[':function(){qrGroups1[1]._dec()},o:function(){var qr=getCachedMatrix(qrText(),qrS.ec);if(qr){qrGroups1[1]._setIdx(0);qrGroups2[1]._setVal(qr.count);qrS.exactSz=qr.count;_base.notify(qr.count+' \u00D7 '+qr.count,true)}},';':function(){qrGroups2[1]._dec()},"'":function(){qrGroups2[1]._inc()},v:function(){$('qrPs').click()},r:function(){$('qrRs').click()},Escape:function(){var n=document.querySelector('.notif');if(n)n.click()}});
+_base.onKey({ctrl:{s:function(e){e.preventDefault();$('qrDl').click()},c:function(e){var a=document.activeElement;if(a&&(a.selectionStart!=null?a.selectionStart!==a.selectionEnd:a.tagName==='INPUT'&&a.value))return;if(!getSelection().toString()){e.preventDefault();$('qrCp').click()}}},'3':function(){location.href='/codegen/barcode/'},ArrowRight:function(){location.href='/codegen/barcode/'},'/':function(e){e.preventDefault();firstInput().focus()},Enter:function(e){if(document.activeElement.classList.contains('preview')){e.preventDefault();document.activeElement.click()}},' ':function(e){if(document.activeElement.classList.contains('preview')){e.preventDefault();document.activeElement.click()}},l:function(){qrGroups1[2]._set(0)},d:function(){qrGroups1[2]._set(1)},c:function(){qrGroups1[2]._set(2)},p:function(){qrGroups2[0]._set(0)},s:function(){if(camRow)camRow.click()},j:function(){qrGroups2[0]._set(2)},'=':function(){qrGroups1[0]._inc()},'-':function(){qrGroups1[0]._dec()},']':function(){qrGroups1[1]._inc()},'[':function(){qrGroups1[1]._dec()},o:function(){var qr=getCachedMatrix(qrText(),qrS.ec);if(qr){qrGroups1[1]._setIdx(0);qrGroups2[1]._setVal(qr.count);qrS.exact=1;_base.notify(qr.count+' \u00D7 '+qr.count,true)}},';':function(){qrGroups2[1]._dec()},"'":function(){qrGroups2[1]._inc()},v:function(){$('qrPs').click()},r:function(){$('qrRs').click()},Escape:function(){var n=document.querySelector('.notif');if(n)n.click()}});
 
 /* Resize + Visibility */
 var resizeRaf=0;
 if(window.ResizeObserver){
-  new ResizeObserver(function(){cancelAnimationFrame(resizeRaf);resizeRaf=requestAnimationFrame(reGen)}).observe(document.querySelector('.w'));
+  new ResizeObserver(function(){cancelAnimationFrame(resizeRaf);resizeRaf=requestAnimationFrame(function(){reGen()})}).observe(document.querySelector('.w'));
 }else{window.addEventListener('resize',_cg.debounce(reGen,200))}
-document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(reGen)});
+document.addEventListener('visibilitychange',function(){if(document.hidden)stopCam();else requestAnimationFrame(function(){reGen()})});
 (function watchDPR(){var mq=matchMedia('(resolution:'+devicePixelRatio+'dppx)');mq.addEventListener('change',function(){reGen(true);watchDPR()},{once:true})})();
 
 /* Init: a #payload in the URL pre-fills the QR data (Meet's QR Code button
