@@ -11,7 +11,7 @@ var STYLES=[{fg:'#000000',bg:'#FFFFFF'},{fg:'#FFFFFF',bg:'#000000'},{fg:'#000000
 var jpgC=document.createElement('canvas');
 var jpgCtx=jpgC.getContext('2d',{alpha:false});
 
-function debounce(fn,ms){var t,last=0;return function(){clearTimeout(t);var now=Date.now();if(now-last>=ms){last=now;requestAnimationFrame(fn)}else{t=setTimeout(function(){last=Date.now();fn()},ms-(now-last))}}}
+function debounce(fn,ms){var t,last=0;return function(){clearTimeout(t);var now=Date.now();if(now-last>=ms){last=now;requestAnimationFrame(function(){fn()})}else{t=setTimeout(function(){last=Date.now();fn()},ms-(now-last))}}}
 
 function autoGrow(el){requestAnimationFrame(function(){el.style.height='auto';var h=el.scrollHeight;el.style.height=h+'px';el.classList.toggle('scroll',h>=140)})}
 
@@ -250,9 +250,13 @@ function updatePvStyle(pv,style){
 
 function copyCanvas(canvas,btn,inputEl){
   if(!navigator.clipboard||!navigator.clipboard.write){_base.feedback(btn,'err-fb','No Access');return}
-  navigator.clipboard.write([
-    new ClipboardItem({'image/png':new Promise(function(resolve,reject){canvas.toBlob(function(b){b?resolve(b):reject()},'image/png')})})
-  ]).then(function(){
+  var p;
+  try{
+    p=navigator.clipboard.write([
+      new ClipboardItem({'image/png':new Promise(function(resolve,reject){canvas.toBlob(function(b){b?resolve(b):reject()},'image/png')})})
+    ]);
+  }catch(_){_base.feedback(btn,'err-fb','Error');return}
+  p.then(function(){
     _base.feedback(btn,'ok','Copied');
   },function(){
     var text=inputEl.value.trim();
@@ -282,7 +286,7 @@ function downloadExport(canvas,svgStr,fmt,name,btn){
     jpgC.width=canvas.width;jpgC.height=canvas.height;
     jpgCtx.fillStyle='#FFFFFF';jpgCtx.fillRect(0,0,jpgC.width,jpgC.height);
     jpgCtx.drawImage(canvas,0,0);
-    jpgC.toBlob(function(blob){if(blob)dlBlob(blob,name+'.jpg',btn);else _base.feedback(btn,'err-fb','Error')},'image/jpeg',1);
+    jpgC.toBlob(function(blob){jpgC.width=jpgC.height=0;if(blob)dlBlob(blob,name+'.jpg',btn);else _base.feedback(btn,'err-fb','Error')},'image/jpeg',1);
   }else if(canvas){
     canvas.toBlob(function(blob){if(blob)dlBlob(blob,name+'.png',btn);else _base.feedback(btn,'err-fb','Error')},'image/png');
   }
